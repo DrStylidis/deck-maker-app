@@ -5,7 +5,8 @@ import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url))
+// The Deck Maker pages live in deck-maker/ since 29 December 2026; the site's front door is Tony's.
+const ROOT = fileURLToPath(new URL('../deck-maker/', import.meta.url))
 const PORT = Number(process.argv[2] || 4173)
 
 const TYPES = {

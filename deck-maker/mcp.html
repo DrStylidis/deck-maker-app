@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-Variable.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Fraunces-Variable.woff2" crossorigin />
+<title>MCP server · Deck Maker</title>
+<meta name="description" content="Deck Maker doubles as an MCP server. Connect Claude Desktop, Claude Code, or Cursor and your assistant makes decks in your styles, on-brand every time." />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon_round_32x32.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/icon_round_64x64.png" />
+<link rel="apple-touch-icon" href="assets/icon_round_256x256.png" />
+<meta property="og:title" content="MCP server · Deck Maker" />
+<meta property="og:description" content="Deck Maker doubles as an MCP server. Connect Claude Desktop, Claude Code, or Cursor and your assistant makes decks in your styles, on-brand every time." />
+<meta property="og:image" content="https://theunintended.me/assets/og.png" />
+<meta property="og:url" content="https://theunintended.me/mcp.html" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+/* ── Fonts (self-hosted, OFL — see assets/fonts/) ─────────────────────────── */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/fonts/Fraunces-Variable.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/fonts/Inter-Variable.woff2') format('woff2-variations');
+}
+/* Subset to ASCII: Manrope sets the wordmark and nothing else. */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/fonts/Manrope-Wordmark.woff2') format('woff2-variations');
+}
+
+/* ── Tokens — same set as index.html ──────────────────────────────────────── */
+:root {
+  --sea: #3c7c99;
+  --mist: #8dbbcc;
+  --signal: #1fb9e6;
+  --coral: #ee8770;
+
+  --bg: #f5f5f6;
+  --surface: #ffffff;
+  --surface-2: #eaebec;
+  --text: #0b0c0e;
+  --text-2: #5f636b;
+  --text-3: #6c7078;
+  --border: #e2e4e7;
+  --accent: #35708b;
+  --coral-ink: #d4553a; /* coral for text: --coral is 2.31:1 on --bg */
+  --focus: #0d7ea0;
+  --btn-bg: #0b0c0e;
+  --btn-text: #ffffff;
+
+  --glass-bg: color-mix(in srgb, #ffffff 62%, transparent);
+  --glass-edge: rgba(0, 0, 0, 0.1);
+  --glass-specular: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  --bg-ambient:
+    radial-gradient(1200px 800px at 85% -10%, rgba(31, 185, 230, 0.07), transparent 60%),
+    radial-gradient(1000px 700px at -8% 108%, rgba(238, 135, 112, 0.055), transparent 62%),
+    radial-gradient(900px 620px at 108% 78%, rgba(170, 231, 243, 0.08), transparent 60%);
+
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --body: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --track-rail: 0.14em;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --r-full: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111315;
+    --surface: #1a1d20;
+    --surface-2: #22262b;
+    --text: #f5f5f6;
+    --text-2: #9ba1a9;
+    --text-3: #868b93;
+    --coral-ink: #ee8770;
+    --focus: #1fb9e6;
+    --border: #2a2e33;
+    --accent: #8dbbcc;
+    --btn-bg: #f5f5f6;
+    --btn-text: #0b0c0d;
+    --glass-bg: color-mix(in srgb, #1a1d20 58%, transparent);
+    --glass-edge: rgba(255, 255, 255, 0.09);
+    --glass-specular: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --bg-ambient:
+      radial-gradient(1200px 800px at 85% -10%, rgba(31, 185, 230, 0.09), transparent 60%),
+      radial-gradient(1000px 700px at -8% 108%, rgba(238, 135, 112, 0.05), transparent 62%),
+      radial-gradient(900px 620px at 108% 78%, rgba(141, 187, 204, 0.07), transparent 60%);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--text);
+  background: var(--bg);
+  background-image: var(--bg-ambient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* Side gutter for every page-width block. Rules that layer on top of .wrap must
+   use padding-block, never the `padding` shorthand, or this is reset to 0. */
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 20;
+  background: var(--btn-bg); color: var(--btn-text);
+  padding: 12px 16px; border-radius: var(--r-full); font-size: 14px; font-weight: 600;
+  transition: top 120ms var(--ease);
+}
+.skip:focus { top: 12px; text-decoration: none; }
+
+/* ── Nav ──────────────────────────────────────────────────────────────────── */
+.nav {
+  position: sticky; top: 16px; z-index: 10;
+  display: flex; align-items: center; gap: 14px;
+  margin: 16px auto 0; max-width: 1240px;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--r-full);
+  background:
+    linear-gradient(110deg,
+      rgba(31, 185, 230, 0.20),
+      rgba(170, 231, 243, 0.12) 30%,
+      rgba(245, 245, 246, 0) 52%,
+      rgba(238, 135, 112, 0.18) 100%),
+    var(--glass-bg);
+  background-size: 220% 100%, auto;
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: inset 0 1px 0 var(--glass-specular), inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav { animation: sheen 14s ease-in-out infinite alternate; }
+  @keyframes sheen {
+    from { background-position: 0% 0, 0 0; }
+    to { background-position: 100% 0, 0 0; }
+  }
+}
+.nav img {
+  width: 60px; height: 60px; display: block;
+  margin: -6px 12px -6px -6px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+}
+.nav .brand { display: flex; flex-direction: column; justify-content: center; gap: 4px; font-family: 'Manrope', var(--body); }
+.nav .name { font-weight: 800; font-size: 20.6px; letter-spacing: -0.01em; line-height: 1; color: var(--text); }
+.nav .by { font-size: 11px; font-weight: 700; color: var(--text-2); letter-spacing: var(--track-rail); text-transform: uppercase; line-height: 1; }
+.nav a.brandlink { text-decoration: none; display: flex; align-items: center; }
+.nav a.brandlink:hover { text-decoration: none; }
+.nav .spacer { flex: 1; }
+.nav .lnk { font-size: 14px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.nav .lnk.on { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--btn-bg); color: var(--btn-text);
+  font-weight: 600; font-size: 15px; line-height: 1;
+  padding: 12px 22px; border-radius: var(--r-full);
+  border: none; cursor: pointer; text-decoration: none;
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.18); text-decoration: none; }
+.btn.sm { padding: 9px 16px; font-size: 14px; }
+
+/* ── Guide column ─────────────────────────────────────────────────────────── */
+.essay { max-width: 660px; margin: 0 auto; padding: 76px 0 0; }
+.eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: var(--track-rail);
+  text-transform: uppercase; color: var(--text-2); margin: 0 0 18px;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 590;
+  font-size: clamp(36px, 6vw, 54px);
+  line-height: 1; letter-spacing: -0.02em;
+  margin: 0 0 30px;
+}
+.essay p { font-size: 17px; color: var(--text-2); margin: 0 0 22px; }
+.essay p.lede { font-size: 20px; line-height: 1.5; color: var(--text); }
+.essay p strong { color: var(--text); font-weight: 600; }
+.essay code { font-family: var(--mono); font-size: 0.92em; color: var(--text); }
+
+/* ── Client cards — same live glass as keys.html's provider cards ─────────── */
+.provider {
+  border-radius: 16px; padding: 24px 26px; margin: 0 0 16px;
+  background:
+    radial-gradient(130% 150% at 12% 0%, rgba(238, 135, 112, 0.15), transparent 55%),
+    radial-gradient(130% 150% at 100% 100%, rgba(31, 185, 230, 0.13), transparent 55%),
+    var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: inset 0 1px 0 var(--glass-specular), inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+}
+.provider:nth-of-type(2) {
+  background:
+    radial-gradient(130% 150% at 12% 0%, rgba(141, 187, 204, 0.20), transparent 55%),
+    radial-gradient(130% 150% at 100% 100%, rgba(236, 203, 188, 0.18), transparent 55%),
+    var(--glass-bg);
+}
+.provider:nth-of-type(3) {
+  background:
+    radial-gradient(130% 150% at 12% 0%, rgba(31, 185, 230, 0.16), transparent 55%),
+    radial-gradient(130% 150% at 100% 100%, rgba(170, 231, 243, 0.14), transparent 55%),
+    var(--glass-bg);
+}
+.provider .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.provider h3 { font-family: var(--display); font-weight: 590; font-size: 22px; letter-spacing: -0.01em; margin: 0; }
+.provider ol { margin: 12px 0 0; padding-left: 22px; }
+.provider li { font-size: 15px; color: var(--text-2); margin: 6px 0; }
+.provider li strong { color: var(--text); font-weight: 600; }
+.provider li code { font-family: var(--mono); font-size: 0.92em; color: var(--text); }
+
+/* The ask-it step stands apart — it's the payoff, not another card. */
+.then { margin: 40px 0 0; padding-left: 22px; border-left: 3px solid var(--coral); }
+.then h2 {
+  font-family: var(--display); font-weight: 590;
+  font-size: clamp(22px, 3.4vw, 28px); line-height: 1.25;
+  letter-spacing: -0.01em; margin: 0 0 10px;
+}
+.then p { font-size: 16px; color: var(--text-2); margin: 0 0 12px; }
+.then p strong { color: var(--text); font-weight: 600; }
+.fine { font-size: 14px; color: var(--text-3); margin: 26px 0 0; }
+
+/* ── Tail CTA ─────────────────────────────────────────────────────────────── */
+.tail-cta { text-align: center; padding: 72px 0 0; }
+.tail-cta .meta { font-family: var(--mono); font-size: 13px; color: var(--text-3); margin-top: 14px; }
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+footer {
+  margin-top: 96px; padding: 32px 24px 44px;
+  border-top: 1px solid var(--border);
+  text-align: center; font-size: 13.5px; color: var(--text-3);
+}
+footer .marks { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
+footer a { color: var(--text-2); font-weight: 600; }
+
+@media (max-width: 820px) {
+  .nav { margin: 12px 16px 0; gap: 10px; padding-left: 12px; }
+  .nav .by { display: none; }
+  .nav img { width: 44px; height: 44px; margin: -4px 8px -4px -4px; }
+  .nav .lnk { font-size: 13px; }
+  /* Six items: "MCP server" trims to "MCP" once space tightens. */
+  .nav .lnk .tail { display: none; }
+  .essay { padding-top: 52px; }
+  /* 44px minimum touch targets without moving anything: footer links get
+     padding with compensating negative margins; nav links, the small nav
+     button and prose links get an absolutely positioned hit area instead,
+     because padding or inline-block would change the nav height or how prose
+     wraps. (Three-letter nav links stay ~40px wide; wider would overlap.) */
+  .nav .lnk, .btn.sm, main a:not(.btn):not(.dl) { position: relative; }
+  .nav .lnk::after { content: ''; position: absolute; inset: -13px -8px; }
+  .btn.sm::after { content: ''; position: absolute; inset: -8px 0; }
+  main a:not(.btn):not(.dl)::after { content: ''; position: absolute; inset: -14px -4px; }
+  .btn:not(.sm) { min-height: 44px; }
+  footer a { display: inline-block; padding: 13px 10px; margin: -13px -10px; }
+}
+/* Phones: GitHub yields (it stays in the footer) so the row can't wrap. */
+@media (max-width: 560px) {
+  .nav .lnk.gh { display: none; }
+}
+/* 375px: the remaining items only fit if the wordmark yields to the icon. */
+/* Narrowest phones: API keys yields too (it stays in the footer). */
+@media (max-width: 400px) {
+  .nav .lnk.keys { display: none; }
+}
+@media (max-width: 480px) {
+  .nav { gap: 8px; }
+  .nav .brand { display: none; }
+  .nav .lnk { font-size: 12.5px; }
+  .btn.sm { padding: 8px 12px; font-size: 13px; }
+  .provider { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#content">Skip to content</a>
+
+<nav class="nav">
+  <a class="brandlink" href="index.html" aria-label="Deck Maker, home">
+    <picture>
+      <source srcset="assets/icon_round_192.webp" type="image/webp" />
+      <img src="assets/icon_round_256x256.png" alt="" width="60" height="60" />
+    </picture>
+    <span class="brand">
+      <span class="name">Deck Maker</span>
+      <span class="by">The Unintended</span>
+    </span>
+  </a>
+  <div class="spacer"></div>
+  <a class="lnk" href="why.html">Why</a>
+  <a class="lnk keys" href="keys.html">API</a>
+  <a class="lnk on" href="mcp.html">MCP</a>
+  <a class="lnk" href="faq.html">FAQ</a>
+  <a class="lnk gh" href="https://github.com/DrStylidis/deck-maker-app" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="btn sm" id="nav-dl" href="https://decks.intendedfuture.ai/api/dl/mac-arm64?src=mcp-nav">Download</a>
+</nav>
+
+<main class="wrap" id="content">
+  <article class="essay">
+    <p class="eyebrow">The Unintended</p>
+    <h1>MCP server</h1>
+
+    <p class="lede">
+      Deck Maker doubles as an MCP server. Connect it once, and Claude (or
+      Cursor) can build whole decks for you: the assistant writes the
+      content, Deck Maker lays it out in the style you chose, and the result
+      is on-brand every single time.
+    </p>
+
+    <p>
+      AI assistants are great at words and hopeless at visual consistency:
+      ask one for slides twice and you get two different-looking decks. Deck
+      Maker fixes the second half. Your styles, extracted from an old
+      PowerPoint, a website, or a plain description, are applied <strong>after</strong>
+      the writing, by the layout engine rather than the model. The assistant
+      literally can't drift off-brand.
+    </p>
+
+    <p>
+      MCP, the Model Context Protocol, is the open standard assistants use
+      to work with apps on your machine. Once connected, yours can extract a
+      style from a <code>.pptx</code>, a <code>.pdf</code>, a URL, or a
+      description · make a deck from notes in any saved style · edit and
+      restyle slides · export PPTX or PDF · and open the result in the app.
+    </p>
+
+    <section class="provider">
+      <div class="head">
+        <h3>Claude Desktop</h3>
+        <a class="btn sm" href="deckmaker://settings/assistants" title="Hands off to the installed Deck Maker app">Open Settings</a>
+      </div>
+      <ol>
+        <li>Open Deck Maker and go to <strong>Settings → Connect AI assistants</strong> (the button on the right takes you straight there).</li>
+        <li>Click <strong>Connect</strong> next to Claude Desktop.</li>
+        <li>Restart Claude Desktop. The <code>deck-maker</code> tools appear on their own.</li>
+      </ol>
+    </section>
+
+    <section class="provider">
+      <div class="head">
+        <h3>Claude Code</h3>
+        <a class="btn sm" href="deckmaker://settings/assistants" title="Hands off to the installed Deck Maker app">Open Settings</a>
+      </div>
+      <ol>
+        <li>Open the same panel: <strong>Settings → Connect AI assistants</strong>.</li>
+        <li>Click <strong>Copy</strong> next to the Claude Code command.</li>
+        <li>Paste it into a terminal and press return. Done.</li>
+      </ol>
+    </section>
+
+    <section class="provider">
+      <div class="head">
+        <h3>Cursor</h3>
+        <a class="btn sm" href="deckmaker://settings/assistants" title="Hands off to the installed Deck Maker app">Open Settings</a>
+      </div>
+      <ol>
+        <li>Open Deck Maker and go to <strong>Settings → Connect AI assistants</strong>.</li>
+        <li>Click <strong>Connect</strong> next to Cursor.</li>
+        <li>Restart Cursor and the tools are there.</li>
+      </ol>
+    </section>
+
+    <div class="then">
+      <h2>Then just ask</h2>
+      <p>
+        <strong>“Take the style from last-year.pptx, turn my notes into a deck
+        in that style, and export a PPTX.”</strong> The assistant extracts the
+        style, writes the slides, and Deck Maker does the layout. You can
+        watch the deck appear in the app as it happens.
+      </p>
+    </div>
+
+    <p class="fine">
+      Deck Maker just needs to be running (on a Mac it even launches itself
+      when the assistant calls). There's nothing extra to install: the
+      connector runs off the app, no Node.js required. The assistant works
+      through a scoped, per-launch token that never leaves your machine: it
+      can create and edit decks and styles, but it can never read your
+      <a href="keys.html">API keys</a>, change settings, or delete anything.
+      Deck authoring runs under your own key, same as in the app. If you
+      don't see <strong>Connect AI assistants</strong> in Settings, update
+      Deck Maker to the latest release. The <strong>Open Settings</strong>
+      buttons hand off to the installed app through a
+      <code>deckmaker://</code> link, so if clicking one does nothing,
+      install (or update) Deck Maker first.
+    </p>
+  </article>
+
+  <section class="tail-cta">
+    <a class="btn" id="hero-dl" href="https://decks.intendedfuture.ai/api/dl/mac-arm64?src=mcp-hero">⬇ Download for Mac</a>
+    <p class="meta" id="version">macOS 11+ · Apple silicon</p>
+  </section>
+</main>
+
+<footer>
+  <div class="marks">
+    <a href="index.html">Home</a>
+    <a href="why.html">Why</a>
+    <a href="keys.html">API keys</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://github.com/DrStylidis/deck-maker-app" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="https://github.com/DrStylidis/deck-maker-app/releases" target="_blank" rel="noopener">Releases<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="privacy.html">Privacy &amp; cookies</a>
+  </div>
+  © 2026 The Unintended · Free and local-first · AI image generation available in-app ·
+  Made by <a href="https://www.intendedfuture.ai/">Intended Future</a>
+</footer>
+
+<script>
+;(function () {
+  const BASE = 'https://decks.intendedfuture.ai/api/dl/'
+  const PAGE = 'mcp' // ?src=<page>-<button>, so Stats can tell which link converts
+
+  // Same table as index.html: hero label, /api/dl slug, and the requirements string.
+  const BUILDS = [
+    { id: 'mac-arm', hero: 'Mac',     slug: 'mac-arm64',  req: 'macOS 11+ · Apple silicon' },
+    { id: 'win',     hero: 'Windows', slug: 'win-x64',    req: 'Windows 10+ · x64' },
+    { id: 'linux',   hero: 'Linux',   slug: 'linux-x64',  req: 'Linux · x86_64 AppImage' }
+  ]
+
+  // Apple silicon vs Intel is not detectable from the browser, so arm64 stays
+  // the Mac default (Intel is on the home page's alternates row).
+  const p = navigator.platform || ''
+  const ua = navigator.userAgent || ''
+  let current = 'mac-arm'
+  if (/Win/.test(p)) current = 'win'
+  else if (/Linux/.test(p) && !/Android/.test(ua)) current = 'linux'
+
+  const build = BUILDS.find((b) => b.id === current)
+  const hero = document.getElementById('hero-dl')
+  const nav = document.getElementById('nav-dl')
+  const version = document.getElementById('version')
+
+  hero.href = BASE + build.slug + '?src=' + PAGE + '-hero'
+  nav.href = BASE + build.slug + '?src=' + PAGE + '-nav'
+  hero.textContent = '⬇ Download for ' + build.hero
+  version.textContent = build.req
+
+  if (current === 'win') {
+    const note = document.createElement('p')
+    note.className = 'meta'
+    note.style.opacity = '.85'
+    note.style.marginTop = '4px'
+    note.textContent = 'Not code-signed yet · SmartScreen may warn on first run'
+    version.insertAdjacentElement('afterend', note)
+  }
+})()
+</script>
+
+</body>
+</html>

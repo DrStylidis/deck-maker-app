@@ -1,3 +1,5 @@
+> **29 December 2026:** theunintended.me is now Tony's site. `/` and `/tony/` are his home page (source: `website/tony` in the Tony repository; copy it here, and copy `tony/index.html` to `index.html`). The Deck Maker pages below live on in `deck-maker/`, their old addresses redirect there, and the tag `deck-maker-site-2026-12-29` is the site as it was. Keep `CNAME` and `googleb68eb12595d5fcde.html`.
+
 <p align="center">
   <a href="https://theunintended.me"><img src="assets/icon_round_256x256.png" width="128" alt="Deck Maker" /></a>
 </p>

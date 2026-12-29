@@ -4,60 +4,299 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tony Your Personal Assistant</title>
-<meta name="description" content="A Mac app for people with ADHD. Tony reads your mail and calendar, plans your day and drafts your replies, on your own Mac.">
+<meta name="description" content="Everyone wants your data. Tony is local. A fixer for founders with ADHD who reads your mail, plans your day, answers in your own words and remembers what matters, with every model running on your own Mac.">
+<link rel="canonical" href="https://theunintended.me/">
+<meta property="og:title" content="Tony. Forty tabs open in your head. Tony closes thirty-nine.">
+<meta property="og:description" content="A fixer for founders with ADHD. Everyone wants your data. Tony is local.">
+<meta property="og:image" content="https://theunintended.me/tony/assets/today.jpg">
+<meta property="og:url" content="https://theunintended.me/">
 <link rel="icon" href="/tony/assets/tony-portrait.jpg">
 <link rel="stylesheet" href="/tony/assets/style.css">
+<script src="/tony/assets/site.js" defer></script>
 </head>
 <body>
-<div class="sky">
-  <div class="wrap">
-    <header>
-      <a class="name voice" href="/tony/"><img src="/tony/assets/tony-portrait.jpg" alt="">Tony</a>
-      <nav><a href="#google">Google access</a><a href="/tony/privacy/">Privacy policy</a></nav>
-    </header>
-    <div class="hero">
-      <h1>Your mail, your meetings, one next step</h1>
-      <p>Tony Your Personal Assistant is a Mac app for people with ADHD. It reads your mail and calendar, tells you what matters today, and writes the replies you keep putting off.</p>
-      <a class="button" href="mailto:info@intendedfuture.se?subject=Tony">Ask for an invitation</a>
-      <small>Tony is being tested by a small group.</small>
-      <img class="shot" src="/tony/assets/gmail.jpg" width="1400" height="900" alt="Tony showing a Gmail inbox with made-up mail">
+<header><div class="wrap">
+  <a class="name" href="/"><img src="/tony/assets/tony-portrait.jpg" alt="">Tony</a>
+  <nav><a href="#local">Local</a><a href="#you">A second you</a><a href="#key">The Tony key</a><a href="#people">People</a><a href="#studio">Studio</a><a href="#freud">Freud</a><a href="/tony/pricing/">Price</a><a href="/tony/privacy/">Privacy</a></nav>
+</div></header>
+
+<div class="wrap">
+
+  <div class="top">
+    <p class="over">a fixer for founders with ADHD</p>
+    <h1>Forty tabs open in your head. <em>Tony closes thirty-nine.</em></h1>
+    <div class="pitch">
+      <p class="sub">He reads your mail, plans your day, answers in your own words and remembers what matters, until one day he is a second you. He does all of it on your own Mac, because Tony is a local.</p>
+      <div>
+        <span class="button soon">Soon in the Mac App Store</span>
+        <p class="fine">Tony is <b><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 Mini</a></b>, an open model from Thinking Machines Lab, running on your Mac. He listens with <b><a href="https://huggingface.co/ggerganov/whisper.cpp">Whisper large-v3-turbo</a></b>, speaks with <b><a href="https://huggingface.co/Zyphra/ZONOS3-Mini">ZONOS3-Mini</a></b> and plays <b><a href="https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF">ACE-Step 1.5</a></b>.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="demo" data-rooms="Today,Gmail,Plan,People,Money,Studio,Freud,Patterns">
+        <img src="/tony/assets/today.jpg" width="1400" height="900" alt="Tony's Today screen with made-up data: a greeting, the one thing to start with, a dentist appointment marked “Leave at 10:58” and two tasks">
+        <iframe title="Tony, a live demo with made-up data" data-src="/tony/demo/?theme=light" loading="lazy"></iframe>
+      </div>
+      <div class="bar">
+        <p><b>This is Tony, live.</b> Made-up data, real screens. Click anything. Let go, and he walks you through the rooms himself.</p>
+        <div class="rooms" role="group" aria-label="Rooms in the demo"></div>
+      </div>
     </div>
   </div>
 </div>
 
 <main class="wrap">
-  <section>
-    <h2>What Tony does</h2>
-    <div class="pairs">
-      <div><h3>Plans your day</h3><p>Every morning Tony puts your meetings, tasks and important mail on one page and picks the one thing to start with.</p></div>
-      <div><h3>Drafts your replies</h3><p>Say what you mean in a few words and Tony writes the mail. It leaves only after you say yes.</p></div>
-      <div><h3>Empties your head</h3><p>Write everything down in one go. Tony sorts it into today and later, and splits big tasks into small steps.</p></div>
-      <div><h3>Prepares you for meetings</h3><p>A short note before you go in: what it is about, who will be there and what you promised.</p></div>
-      <div><h3>Joins your calendars</h3><p>Outlook and Google Calendar become one calendar, and Tony warns you when two meetings clash.</p></div>
-      <div><h3>Finds your subscriptions</h3><p>Tony reads the receipts in your mail and shows what you pay for, what renews soon and what you pay for twice.</p></div>
+  <section id="local">
+    <p class="over">everything is local</p>
+    <h2 class="big">Everyone wants your data. <em>Tony’s local.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p class="lead">He is a local fixer.</p>
+        <p>The apps want your data, the clouds want it, and the assistants want it most of all, because they can’t work without it. Tony was born on your Mac and has never left the neighbourhood. He has no passport, no server and nobody to report to.</p>
+        <p>His head is Inkling 2 Mini, an open model from Thinking Machines Lab, and it thinks on your Mac’s own chip. Your investor threads, your cap table and your 2 a.m. drafts are read there and nowhere else. We can’t see any of it. We have nowhere to put it.</p>
+        <p>Switch off the Wi-Fi and he still thinks. He just can’t fetch new mail.</p>
+      </div>
+      <div>
+        <h3 class="crew">The crew. Four open models and a memory of our own, all living in</h3>
+        <div class="rows">
+          <div><b><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 Mini</a><small>Thinking Machines Lab</small></b><p>The head. This is Tony: he sorts your mail, plans your day, drafts your replies and talks things through. He arrives as a <a href="https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF">compressed copy</a> of 9.8 GB, downloaded once.</p></div>
+          <div><b><a href="https://huggingface.co/ggerganov/whisper.cpp">Whisper large-v3-turbo</a><small>OpenAI’s open model</small></b><p>The ears. Turns what you say into text, and your videos into captions.</p></div>
+          <div><b><a href="https://huggingface.co/Zyphra/ZONOS3-Mini">ZONOS3-Mini</a><small>Zyphra</small></b><p>The voice. Reads your script aloud in Studio, in English for now.</p></div>
+          <div><b><a href="https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF">ACE-Step 1.5</a><small>The ACE-Step project</small></b><p>The band. Writes the music under your video, with or without singing.</p></div>
+          <div><b>Tony’s memory<small>Ours</small></b><p>The part that makes him yours. It remembers what matters and can forget the rest, in one file on your Mac.</p></div>
+        </div>
+        <p class="aside">The four models are open, and anyone can download them. Tony fetches them once, and after that they work on your Mac and nowhere else. We tested the crew on an Apple chip with 32 GB of memory.</p>
+      </div>
     </div>
   </section>
 
-  <section id="google">
-    <div class="text">
-      <h2>Why Tony asks for your Google account</h2>
-      <p>You choose whether to connect Gmail and Google Calendar. If you do, Google asks you to allow three things, and Tony uses each of them for something you can see in the app.</p>
+  <section id="you">
+    <p class="over">deeper than an organiser</p>
+    <h2 class="big">Not an organiser. <em>A second you.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p class="lead">He remembers like you do. He also forgets.</p>
+        <p>Tony runs on a local memory we built ourselves, and it can forget. What stops mattering fades and is gone, the way it does in your own head, so he stays sharp where other assistants fill up. What you tell him to keep, he keeps for good.</p>
+        <p>It lives in one file on your Mac. You can read every line he holds about you and erase any of them. We are patenting it.</p>
+        <p>The longer you work together, the more he answers like you. Before he drafts a reply he reads how you wrote to people lately, so it sounds like you on a good day.</p>
+      </div>
+      <figure style="margin:0">
+        <ul class="fade">
+          <li class="kept"><span>Mails stay short. No greeting, no sign-off.</span><small>You told him. Kept for good.</small></li>
+          <li><span>The investor update goes out on Fridays.</span><small>Remembered.</small></li>
+          <li><span>Omar wants the numbers before a call.</span><small>Remembered.</small></li>
+          <li class="going"><span>Asked about a standing desk in March.</span><small>Fading.</small></li>
+          <li class="gone"><span>The door code of the old office.</span><small>Gone.</small></li>
+        </ul>
+        <figcaption class="cap">A drawing with made-up lines. In Tony the list is called “What Tony remembers”, and every line has an Erase button.</figcaption>
+      </figure>
     </div>
-    <table>
-      <thead><tr><th>You allow Tony to</th><th>Tony uses it to</th></tr></thead>
-      <tbody>
-        <tr><td>Read, write and send Gmail</td><td>Show your inbox, find deadlines and subscriptions, draft and send your replies, and mark a mail as read or archive it when you ask.</td></tr>
-        <tr><td>See your list of calendars</td><td>Know which calendars you have, so that shared ones are not forgotten.</td></tr>
-        <tr><td>See and change events</td><td>Show your day, warn about clashes, and add, move or cancel an event for you.</td></tr>
-      </tbody>
-    </table>
-    <div class="text note">
-      <p>Your mail and calendar are kept on your own Mac. We have no server that receives them, and we never use them to train AI models or to show ads.</p>
-      <p>An online AI model sees parts of them only if you add your own key for one and agree to it. The <a href="/tony/privacy/">privacy policy</a> says exactly what goes where.</p>
+    <div class="split">
+      <div class="prose">
+        <h2>Patterns. <em>How your weeks actually run.</em></h2>
+        <p>An organiser shows you your tasks. Tony shows you yourself. Patterns is one page about your own behaviour, built from everything he handled for you, so that you understand how you work and waste less of it.</p>
+        <p>And the rooms talk to each other. The mail you answered yesterday, the people who took your week and the things you told him to remember are one picture. When you sit down with Freud, he already knows how your week of mail went.</p>
+      </div>
+      <div class="rows">
+        <div><b>When you write</b><p>The hours your mail really leaves, which are rarely the hours you planned.</p></div>
+        <div><b>How fast you reply</b><p>And to whom. Some people get an answer in minutes, and some wait a week.</p></div>
+        <div><b>Who took your attention</b><p>The people your week went to, counted, so that you can decide whether it should.</p></div>
+        <div><b>How you decide</b><p>What you do with Tony’s proposals: taken as written, changed or skipped.</p></div>
+        <div><b>What Tony believes about you</b><p>Each belief with its evidence. You can pin it, or tell him he is wrong.</p></div>
+      </div>
     </div>
   </section>
+
+  <section id="key">
+    <p class="over">the Tony key</p>
+    <h2 class="big">One key. <em>In any app.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p class="lead"><span class="keycap" aria-hidden="true">⌥</span>Tap Option. He’s there.</p>
+        <p>In a mail, a chat, a LinkedIn message or a document: tap the Option key once and Tony reads what is in front of you. An empty box gets a reply. A rough line gets finished. A selection gets rewritten.</p>
+      </div>
+      <div class="prose">
+        <p>The draft sounds like you, and he never sends it. You press Enter and it lands where your cursor is, or you don’t and nothing happened.</p>
+        <p class="aside">Move over the desk and he follows you. Click a window and watch him write. In Tony the key is off until you switch it on, and it stays out of password fields.</p>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="win" role="button" tabindex="0" data-draft="Hi Omar, yes. You’ll have the Q4 numbers by Wednesday noon, so there is time to read them before Thursday’s call. Alex">
+        <div class="chrome"><i></i><i></i><i></i><span>Mail</span></div>
+        <p class="them"><b>Omar</b>Can you send the Q4 numbers before Thursday’s call?</p>
+        <div class="box"><span class="out"></span><span class="caret"></span></div>
+        <p class="hint">Tony’s draft. <kbd>Enter</kbd> inserts it. He never sends.</p>
+      </div>
+      <div class="win" role="button" tabindex="0" data-draft="I can’t make stand-up today. The demo build broke last night and I’m fixing it now. I’ll post an update by 11.">
+        <div class="chrome"><i></i><i></i><i></i><span>Team chat</span></div>
+        <p class="them"><b>Kim</b>Stand-up in five. Are you joining?</p>
+        <div class="box"><span class="rough">cant make standup demo broke fixing</span><span class="out"></span><span class="caret"></span></div>
+        <p class="hint">Your rough line, finished. <kbd>Enter</kbd> inserts it.</p>
+      </div>
+      <div class="win" role="button" tabindex="0" data-draft="Thanks, Hanna. I’d like to. Which dates in March are you looking at? Twenty minutes on running a company with ADHD would suit me.">
+        <div class="chrome"><i></i><i></i><i></i><span>LinkedIn</span></div>
+        <p class="them"><b>Hanna</b>Would you speak at our founder meetup in March?</p>
+        <div class="box"><span class="out"></span><span class="caret"></span></div>
+        <p class="hint">Tony’s draft. <kbd>Enter</kbd> inserts it. He never sends.</p>
+      </div>
+      <div class="shadow" aria-hidden="true"><img src="/tony/assets/tony-key.png" width="212" height="272" alt=""><kbd>⌥</kbd></div>
+    </div>
+  </section>
+
+  <section class="universe" id="people">
+    <svg viewBox="0 0 1600 900" role="img" aria-label="A night sky in which each star is a person. Touching a star draws lines to the people who belong with it."></svg>
+    <div class="wrap">
+      <div class="prose">
+        <p class="over">people</p>
+        <h2 class="big">Your people are stars. <em>This is your universe.</em></h2>
+        <p style="margin-top:32px">Everyone you write to is a star in your sky. The ones you talk to often are bigger. The ones you spoke to lately burn brighter. A red ring means somebody is waiting for you, and Tony says who asked first.</p>
+        <p>Touch a star and its constellation appears: the people who belong together. Search a subject, and the sky draws everyone who was part of it. Play the year, and watch your universe move.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio">
+    <p class="over">studio</p>
+    <h2 class="big">Every founder is a studio now. <em>Tony runs yours.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p class="lead">The update, the explainer, the episode, the short.</p>
+        <p>The update for investors. The explainer for customers. The episode for your podcast. The short for the feed. It is part of the job now, and it eats the day.</p>
+        <p>Record with a teleprompter, or drop in your clips. Tony tightens the pauses, finds the retakes, burns in the captions, puts your title behind you and lays music under your voice. Tell him the rest in plain words.</p>
+        <p>He writes the music himself, from ten seconds to four minutes, with or without singing. He reads your script in a ready voice or in one made from a short sample. All of it is made on your Mac, and the footage never leaves it.</p>
+      </div>
+      <div>
+        <div class="cut">
+          <div class="shapes">
+            <figure style="--w:16"><div style="--r:16/9">16:9</div><figcaption><b>YouTube.</b> Updates, explainers and podcast episodes.</figcaption></figure>
+            <figure style="--w:5.06"><div style="--r:9/16">9:16</div><figcaption><b>Shorts, Reels, TikTok.</b></figcaption></figure>
+            <figure style="--w:9"><div style="--r:1">1:1</div><figcaption><b>The feed.</b> Instagram and LinkedIn.</figcaption></figure>
+          </div>
+          <div class="tracks" aria-hidden="true">
+            Video<div><i style="--f:5"></i><i style="--f:2"></i><i style="--f:4"></i><i style="--f:3"></i></div>
+            Captions<div class="words"><i style="--f:9%"></i><i style="--f:14%"></i><i style="--f:7%"></i><i style="--f:12%"></i><i style="--f:10%"></i><i style="--f:8%"></i></div>
+            Music<div class="music"><i style="--f:2"></i><i style="--f:9;--o:.35"></i><i style="--f:3"></i></div>
+          </div>
+        </div>
+        <p class="cap">One recording, three shapes. Tony renders an MP4 in the shape the platform wants, the music dips while you speak, and you post it yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="freud">
+    <div class="split">
+      <div class="prose">
+        <p class="over">the other chair</p>
+        <h2>Tony becomes Freud. <em>Your local coach.</em></h2>
+        <p>Some days the inbox is not the problem. Then Tony takes the other chair and becomes Freud, a coach who asks what a good psychologist would ask and says what your friends won’t. He is not another chatbot that tells you that you are right.</p>
+        <p>He never takes your first answer. When you are dodging, he says so, and praise has to be earned. You come to him for motivation when it runs dry, for a brake before you burn out, for getting more done with less of yourself, and for a critique that is harsh but fair.</p>
+        <p>He keeps your sessions, and you can read every one. He is as local as Tony. What you tell him is heard by a model on your Mac and by nobody else.</p>
+        <p class="aside limit">Freud is a coach. He is not a licensed psychologist, and he is not for emergencies.</p>
+      </div>
+      <div class="chairs">
+        <figure><img src="/tony/assets/tony-portrait.jpg" width="640" height="640" alt="Tony’s portrait"><figcaption><b>Tony</b>your fixer</figcaption></figure>
+        <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 34 C 36 6, 78 6, 110 28"/><path d="M96 26 L111 29 L104 15"/></svg>
+        <figure class="freud"><img src="/tony/assets/freud.jpg" width="720" height="900" alt="Sigmund Freud, photographed by Max Halberstadt around 1921"><figcaption><b>Freud</b>your coach</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <blockquote class="says">
+    <p>“You were gone four days. Fine. Here is today.”</p>
+    <cite>Tony, on starting again</cite>
+  </blockquote>
+
+  <section id="features">
+    <p class="over">the job description</p>
+    <h2>Everything he does, <em>by name.</em></h2>
+    <div class="menu">
+      <div><b>Today</b><p>Your meetings, your tasks and the one thing to start with, on one page every morning.</p></div>
+      <div><b>Mail</b><p>Gmail and Outlook, sorted by what matters. Replies come drafted in your own words, with gaps left for what only you know. Nothing is sent without your yes.</p></div>
+      <div><b>LinkedIn</b><p>Tony sees who wrote to you on LinkedIn, from the mails LinkedIn sends you, and lists them. Open the thread, tap the Tony key, and the answer is drafted.</p></div>
+      <div><b>Plan</b><p>Empty your head in one go. Tony sorts it into today and later, splits the big things into small steps, and keeps Outlook and Google Calendar as one calendar.</p></div>
+      <div><b>Leave now</b><p>An alert when it is time to go, so the meeting starts with you in it.</p></div>
+      <div><b>The calm restart</b><p>Lost a few days? No backlog and no lecture. Tony starts you again from today.</p></div>
+      <div><b>People</b><p>Your universe. Everyone you write to as a star, with a red ring around the ones who are waiting.</p></div>
+      <div><b>Money</b><p>Your subscriptions and bills, found in your receipts and laid out month by month, including the ones you pay for twice.</p></div>
+      <div><b>Transcripts</b><p>Your meeting notes from Granola, Wispr Flow, a file or a paste, in one place Tony can read.</p></div>
+      <div><b>Studio</b><p>Videos, shorts, music and a voice for your script, cut and rendered on your Mac in the shape YouTube, Instagram and TikTok want.</p></div>
+      <div><b>The Tony key</b><p>Tap Option in any app. Tony reads what is in front of you and drafts the reply where your cursor is.</p></div>
+      <div><b>Freud</b><p>Tony in the other chair. A coach who pushes back, for motivation, for burnout and for the days when the inbox is not the problem.</p></div>
+      <div><b>Patterns</b><p>How your weeks actually run, and what Tony believes about you, with his evidence.</p></div>
+      <div><b>Memory</b><p>Ours, local, and able to forget. You can read every line he keeps and erase any of them.</p></div>
+      <div><b>Automations</b><p>The chores he offers to take over, suggested from your own habits. Each one waits for your yes.</p></div>
+      <div><b>Log</b><p>Everything Tony did and why, in one list. He keeps a book, and you are the only one who reads it.</p></div>
+      <div><b>Any language</b><p>Write or talk to Tony in your own. His screens come in English, German, French and Spanish.</p></div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div class="split">
+      <div class="prose">
+        <h2>Why Tony asks for <em>your accounts</em></h2>
+        <p>You choose what to connect. Each permission is used for something you can see in the app, and what comes back is kept on your Mac.</p>
+        <div class="note">
+          <p>Your mail and calendar are kept on your own Mac. We have no server that receives them, and we never use them to train AI models or to show ads.</p>
+          <p>An online AI model sees parts of them only if you add your own key for one and agree to it. The <a href="/tony/privacy/">privacy policy</a> says exactly what goes where.</p>
+        </div>
+      </div>
+      <div>
+        <div id="google">
+          <h3>Google</h3>
+          <p>You choose whether to connect Gmail and Google Calendar. If you do, Google asks you to allow three things, and Tony uses each of them for something you can see in the app.</p>
+          <table>
+            <thead><tr><th>You allow Tony to</th><th>Tony uses it to</th></tr></thead>
+            <tbody>
+              <tr><td>Read, write and send Gmail</td><td>Show your inbox, find deadlines and subscriptions, draft and send your replies, and mark a mail as read or archive it when you ask.</td></tr>
+              <tr><td>See your list of calendars</td><td>Know which calendars you have, so that shared ones are not forgotten.</td></tr>
+              <tr><td>See and change events</td><td>Show your day, warn about clashes, and add, move or cancel an event for you.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Microsoft 365</h3>
+        <p>You choose whether to connect Outlook and its calendar. If you do, Microsoft asks you to allow these things.</p>
+        <table>
+          <thead><tr><th>You allow Tony to</th><th>Tony uses it to</th></tr></thead>
+          <tbody>
+            <tr><td>Read, write and send Outlook mail</td><td>Show your inbox, find deadlines and subscriptions, draft and send your replies, and mark a mail as read or archive it when you ask.</td></tr>
+            <tr><td>See and change calendar events</td><td>Show your day, warn about clashes, and add, move or cancel an event for you.</td></tr>
+            <tr><td>Read your contacts</td><td>Put the right name and address to the people you write to.</td></tr>
+            <tr><td>See your name and stay signed in</td><td>Know which account is connected, and keep it connected so that you don’t sign in every day.</td></tr>
+          </tbody>
+        </table>
+        <h3>Granola and Wispr Flow</h3>
+        <table>
+          <thead><tr><th>You allow Tony to</th><th>Tony uses it to</th></tr></thead>
+          <tbody>
+            <tr><td>Read your meeting notes, summaries and transcripts</td><td>Show them under Transcripts, where you can also add a file or paste a text.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>Questions, <em>answered straight.</em></h2>
+      <div class="questions">
+        <details><summary>Who is Tony?</summary><p>Tony Your Personal Assistant, in full. A fixer for founders with ADHD: he reads your mail and calendar, builds the day around one thing and drafts what you owe people. Nothing is sent until you say yes.</p></details>
+        <details><summary>Does my mail leave my Mac?</summary><p>Not to us. Tony fetches it from Google or Microsoft straight to your Mac and thinks about it there, and we have no server that receives it. An online model sees parts of it only if you add a key of your own and agree. The <a href="/tony/privacy/">privacy policy</a> says exactly what goes where.</p></details>
+        <details><summary>Which Mac do I need?</summary><p>An Apple chip and 32 GB of memory to run everything on the Mac itself. That is what we tested. You can try on your own. With less memory Tony thinks online, with a key of your own from OpenRouter, Anthropic, OpenAI or xAI, and in Tony you set the most it may cost in a day.</p></details>
+        <details><summary>What does Tony know about me if I stop?</summary><p>What he knew before, and it stays on your Mac until you delete it. In his settings you can make him forget everything in one go.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="last">
+    <div>
+      <img src="/tony/assets/tony-portrait.jpg" width="88" height="88" alt="">
+      <h2>Close the tabs. <em>Keep the company.</em></h2>
+    </div>
+    <span class="button soon">Soon in the Mac App Store</span>
+  </div>
 </main>
 
-<footer><div class="wrap">Intended Future AB, Anders Carlssons Gata 30, 417 55 Göteborg, Sweden<br><a href="mailto:info@intendedfuture.se">info@intendedfuture.se</a> · <a href="/tony/privacy/">Privacy policy</a></div></footer>
+<footer><div class="wrap"><span>Tony Your Personal Assistant is made by Intended Future AB, Anders Carlssons Gata 30, 417 55 Göteborg, Sweden</span><span><a href="mailto:info@intendedfuture.se">info@intendedfuture.se</a> · <a href="/#access">Account access</a> · <a href="/tony/pricing/">Price</a> · <a href="/tony/privacy/">Privacy policy</a></span></div></footer>
 </body>
 </html>
